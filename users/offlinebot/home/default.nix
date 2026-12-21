@@ -1,7 +1,6 @@
 {...}:
 {
     imports = [
-        ./home.nix
         ./fish.nix
         ./fonts.nix
         ./cursor.nix

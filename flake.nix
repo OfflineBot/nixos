@@ -14,19 +14,14 @@
         };
     };
 
-    outputs = { self, nixpkgs, home-manager, nix-cachyos-kernel, ... }: {
+    outputs = { nixpkgs, home-manager, ... }@inputs: {
         nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
             system = "x86_64-linux";
+            specialArgs = { inherit inputs; };
 
             modules = [
                 ./hosts/laptop
                 home-manager.nixosModules.home-manager
-                {
-                    nixpkgs.overlays = [
-                        nix-cachyos-kernel.overlays.pinned
-                    ];
-                }
-                ./modules/nixos/home-manager.nix
             ];
         };
     };

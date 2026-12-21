@@ -5,7 +5,6 @@
 
     imports = [
         ../../modules/nixos
-        ../../modules/terminal
     ];
 
     # Use the systemd-boot EFI boot loader.

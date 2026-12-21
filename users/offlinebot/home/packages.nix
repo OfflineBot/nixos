@@ -1,13 +1,11 @@
-{ config, pkgs, ...}:
+{ pkgs, ...}:
 {
     home.packages = with pkgs; [
         kitty
-        fish
         git
         neovim vim tree-sitter
         zoxide
         tree
-        git
         cowsay eza
         btop
         killall
