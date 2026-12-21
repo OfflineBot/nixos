@@ -6,3 +6,4 @@
         ./terminal.nix
     ];
 }
+

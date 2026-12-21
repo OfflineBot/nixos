@@ -8,7 +8,6 @@
         shell = pkgs.fish;
     };
 
-
     home-manager.users.offlinebot = {
         imports = [
             ./home
