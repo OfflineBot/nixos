@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Open a URL as a new tab when a browser window is focused (xdg-open lands in
+# the active window), otherwise in a new browser window on this workspace.
+
+url="$1"
+[ -n "$url" ] || exit 1
+
+cls=$(hyprctl -j activewindow 2>/dev/null | jq -r '.class // ""' | tr '[:upper:]' '[:lower:]')
+case "$cls" in
+    *firefox*|*zen*|*librewolf*) exec xdg-open "$url" ;;
+    *) exec firefox --new-window "$url" ;;
+esac

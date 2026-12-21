@@ -1,0 +1,14 @@
+{
+    "name": "mellow",
+    "bg": "#161617",
+    "mantle": "#19191a",
+    "surface0": "#2e2e31",
+    "surface1": "#3e3e43",
+    "muted": "#878694",
+    "fg": "#c9c7cd",
+    "accent": "#ea83a5",
+    "accents": ["ea83a5", "e29eca", "f5a191", "e6b99d", "90b99f", "aca1cf", "c1c0d4"],
+    "warn": "#e6b99d",
+    "info": "#aca1cf",
+    "scratch": "#f5a191"
+}

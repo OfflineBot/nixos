@@ -1,0 +1,14 @@
+{
+    "name": "cat_mocha",
+    "bg": "#1e1e2e",
+    "mantle": "#181825",
+    "surface0": "#313244",
+    "surface1": "#45475a",
+    "muted": "#7f849c",
+    "fg": "#cdd6f4",
+    "accent": "#cba6f7",
+    "accents": ["cba6f7", "f38ba8", "fab387", "f9e2af", "a6e3a1", "94e2d5", "89b4fa", "f5c2e7"],
+    "warn": "#f9e2af",
+    "info": "#89dceb",
+    "scratch": "#fab387"
+}

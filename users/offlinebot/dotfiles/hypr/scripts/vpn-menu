@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# WireGuard toggle menu, running in a floating kitty with fzf.
+# Active tunnels come from `ip link` without root; sudo is only needed to read
+# /etc/wireguard and to switch (one password, then the sudo cache takes over).
+
+if [ "${1:-}" != "--tui" ]; then
+    exec kitty --class menu-float --title "VPN" -e "$0" --tui
+fi
+
+pause_exit() { printf '\n%s\n' "$1"; read -r -n1 -p "Press any key to close ..."; exit "${2:-1}"; }
+
+command -v wg-quick >/dev/null || pause_exit "wireguard-tools is not installed."
+
+active=$(ip -br link show type wireguard 2>/dev/null | cut -d' ' -f1)
+
+printf 'WireGuard — sudo password to read /etc/wireguard:\n'
+configs=$(sudo ls /etc/wireguard 2>/dev/null | sed -n 's/\.conf$//p')
+[ -n "$configs" ] || pause_exit "No .conf files found in /etc/wireguard."
+
+menu=""
+while IFS= read -r conf; do
+    if grep -qx "$conf" <<< "$active"; then
+        menu+=" ${conf} (connected)"$'\n'
+    else
+        menu+="󰌾 ${conf}"$'\n'
+    fi
+done <<< "$configs"
+
+chosen=$(printf '%s' "$menu" | fzf --prompt="WireGuard> " --reverse --no-info) || exit 0
+conf=$(sed 's/^[^ ]* //; s/ (connected)$//' <<< "$chosen")
+
+if grep -qx "$conf" <<< "$active"; then
+    sudo wg-quick down "$conf" \
+        && notify-send "WireGuard" "Disconnected from ${conf}" -i network-vpn-symbolic \
+        || pause_exit "wg-quick down ${conf} failed."
+else
+    sudo wg-quick up "$conf" \
+        && notify-send "WireGuard" "Connected to ${conf}" -i network-vpn-acquiring-symbolic \
+        || pause_exit "wg-quick up ${conf} failed."
+fi

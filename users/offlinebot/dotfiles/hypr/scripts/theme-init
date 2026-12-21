@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# runs at login (config/autostart.lua) and puts the parts of the colour scheme
+# in place that stow can't link, so a fresh clone or a pull just works.
+# anything already in place is left alone.
+
+# gtk4/libadwaita ignores the theme name and loads ~/.config/gtk-4.0/gtk.css:
+# point that at the active gtk theme (real files there are left alone)
+gtk=$HOME/.local/share/themes/theme/gtk-4.0
+if [ -d "$gtk" ]; then
+    mkdir -p ~/.config/gtk-4.0
+    for f in gtk.css gtk-dark.css assets; do
+        dst=~/.config/gtk-4.0/$f
+        [ -e "$dst" ] && [ ! -L "$dst" ] && continue
+        ln -sfn "$gtk/$f" "$dst"
+    done
+fi
+
+# firefox: the profile folder has a random name, so link chrome/ and user.js
+# (turns userChrome.css on) into every default profile
+if [ -d ~/.config/firefox/chrome ]; then
+    for p in ~/.config/mozilla/firefox/*.default-release ~/.mozilla/firefox/*.default-release; do
+        [ -d "$p" ] || continue
+        [ -e "$p/chrome" ] || ln -sfn ~/.config/firefox/chrome "$p/chrome"
+        [ -e "$p/user.js" ] || ln -sfn ~/.config/firefox/user.js "$p/user.js"
+    done
+fi
+
+# bat knows its own themes (bat/themes/*.tmTheme) only after a cache build
+if command -v bat >/dev/null && ! bat --list-themes --color=never | grep -qx mellow; then
+    bat cache --build >/dev/null
+fi
+
+# wallpaper: awww-daemon restores the last image. if that one is gone (moved
+# by a pull) or belongs to the other scheme, show one from the active set
+command -v awww >/dev/null || exit 0
+dir=$(realpath -q ~/Pictures/wallpapers/theme) || exit 0
+cache=$(ls -d ~/.cache/awww/*/ 2>/dev/null | sort -V | tail -1)
+ok=0
+for f in "${cache:-/nonexistent/}"*; do
+    [ -f "$f" ] || continue
+    img=$(grep -aoE '/[^[:cntrl:]]+' "$f" | tail -1)
+    if [[ $img == "$dir"/* && -f $img ]]; then ok=1; else ok=0; break; fi
+done
+if ((!ok)); then
+    for _ in $(seq 50); do
+        [ -n "$(awww query 2>/dev/null)" ] && break
+        sleep 0.1
+    done
+    ~/.config/hypr/scripts/wallpapers next >/dev/null
+fi

@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+
+# one folder per colour scheme; "theme" is a symlink to the active one
+# (cat_mocha, mellow). switch: ln -sfn cat_mocha ~/Pictures/wallpapers/theme
+# awww reports the resolved path, so resolve the "theme" symlink here as well,
+# otherwise the image on screen is never found in the list and every call
+# restarts at the first one
+WALL_DIR=$(realpath -q "$HOME/Pictures/wallpapers/theme" || echo "$HOME/Pictures/wallpapers/theme")
+TRANSITION=(--transition-type grow --transition-pos center --transition-fps 60 --transition-duration 1)
+
+mapfile -t IMAGES < <(find -L "$WALL_DIR" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.gif' -o -iname '*.webp' \) | sort)
+if [ "${#IMAGES[@]}" -eq 0 ]; then
+    echo "No images found in $WALL_DIR" >&2
+    exit 1
+fi
+
+outputs() {
+    awww query | awk '{print $2}' | tr -d ':'
+}
+
+current_image() {
+    awww query | grep -F " $1: " | sed 's/.*currently displaying: image: //'
+}
+
+index_of() {
+    local i
+    for i in "${!IMAGES[@]}"; do
+        [ "${IMAGES[i]}" = "$1" ] && { echo "$i"; return; }
+    done
+    echo -1
+}
+
+# the position comes from what is on screen, so there is no state file to keep
+# in sync. an image outside the set (first run, or after a theme switch) is -1
+# and enters the list at the near end.
+step() {
+    local i=$1 dir=$2 n=${#IMAGES[@]}
+    if [ "$i" -lt 0 ]; then
+        [ "$dir" -gt 0 ] && echo 0 || echo $((n - 1))
+    else
+        echo $(((i + dir + n) % n))
+    fi
+}
+
+advance() {
+    local monitor=$1 dir=$2
+    shift 2
+    local i img taken clash
+    i=$(step "$(index_of "$(current_image "$monitor")")" "$dir")
+    for _ in "${IMAGES[@]}"; do
+        img=${IMAGES[i]}
+        clash=0
+        # two monitors should not land on the same image
+        for taken in "$@"; do
+            [ "$img" = "$taken" ] && clash=1
+        done
+        ((clash)) || break
+        i=$(step "$i" "$dir")
+    done
+    awww img -o "$monitor" "${TRANSITION[@]}" "$img" >/dev/null
+    echo "$img"
+}
+
+case "${1:-next}" in
+    next | prev)
+        [ "$1" = next ] && dir=1 || dir=-1
+        if [ -n "$2" ]; then
+            advance "$2" "$dir" >/dev/null
+        else
+            used=()
+            while read -r monitor; do
+                [ -z "$monitor" ] && continue
+                used+=("$(advance "$monitor" "$dir" "${used[@]}")")
+            done < <(outputs)
+        fi
+        ;;
+    *)
+        echo "Usage: $(basename "$0") [next|prev [monitor]]" >&2
+        exit 1
+        ;;
+esac

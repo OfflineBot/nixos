@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# central accent color, shared by hyprland, quickshell and neovim.
+# the colours come from the active scheme, ~/.config/hypr/colors/theme.lua
+# (a symlink to cat_mocha.lua / mellow.lua): one line per accent, written as
+#   { "name", "primary", "secondary" },
+# where secondary is the border gradient tail.
+scheme="$HOME/.config/hypr/colors/theme.lua"
+mapfile -t palette < <(
+    sed -nE 's/^[[:space:]]*\{[[:space:]]*"([^"]+)",[[:space:]]*"([0-9a-fA-F]{6})",[[:space:]]*"([0-9a-fA-F]{6})"[[:space:]]*\},?.*$/\1 \2 \3/p' "$scheme"
+)
+if ((${#palette[@]} == 0)); then
+    echo "no accents found in $scheme" >&2
+    exit 1
+fi
+
+state="$HOME/.config/theme/accent"
+mkdir -p "$(dirname "$state")"
+
+current() {
+    [[ -f "$state" ]] && head -1 "$state" | tr -d '#[:space:]' || echo ""
+}
+
+apply() {
+    local name=$1 primary=$2 secondary=$3
+    printf '%s\n%s\n' "$primary" "$secondary" > "$state"
+
+    if command -v hyprctl >/dev/null; then
+        # the lua config parser rejects `hyprctl keyword`; go through eval
+        hyprctl eval "hl.config({ general = { col = { active_border = { colors = { \"rgb($primary)\", \"rgb($secondary)\" }, angle = 45 } } } })" >/dev/null
+    fi
+
+    command -v notify-send >/dev/null \
+        && notify-send -t 1500 "Accent" "$name  #$primary"
+    echo "$name  #$primary"
+}
+
+index_of() {
+    local hex=$1 i=0
+    for entry in "${palette[@]}"; do
+        read -r _ p _ <<<"$entry"
+        [[ "$p" == "$hex" ]] && { echo "$i"; return; }
+        ((i++))
+    done
+    echo -1
+}
+
+case "${1:-next}" in
+    next|prev)
+        i=$(index_of "$(current)")
+        n=${#palette[@]}
+        if [[ "$1" == "prev" ]]; then
+            i=$(( (i - 1 + n) % n ))
+        else
+            i=$(( (i + 1) % n ))
+        fi
+        read -r name primary secondary <<<"${palette[$i]}"
+        apply "$name" "$primary" "$secondary"
+        ;;
+    set)
+        want=${2:-}
+        for entry in "${palette[@]}"; do
+            read -r name primary secondary <<<"$entry"
+            if [[ "$want" == "$name" || "$want" == "$primary" || "$want" == "#$primary" ]]; then
+                apply "$name" "$primary" "$secondary"
+                exit 0
+            fi
+        done
+        echo "unknown accent: $want" >&2
+        exit 1
+        ;;
+    list)
+        printf '%s\n' "${palette[@]}"
+        ;;
+    *)
+        echo "usage: accent [next|prev|set <name|hex>|list]" >&2
+        exit 1
+        ;;
+esac
