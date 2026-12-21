@@ -1,6 +1,11 @@
 {
     description = "HomeLab Setup";
 
+    nixConfig = {
+        extra-substituters = [ "https://cache.lantian.pub/lantian" ];
+        extra-trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ];
+    };
+
     inputs = {
         nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
 
@@ -22,11 +27,26 @@
             modules = [
                 ./hosts/laptop
                 home-manager.nixosModules.home-manager
-                {
-                    nixpkgs.overlays = [
-                        inputs.nix-cachyos-kernel.overlays.pinned
-                    ];
-                }
+            ];
+        };
+
+        nixosConfigurations.pc = nixpkgs.lib.nixosSystem {
+            system = "x86_64-linux";
+            specialArgs = { inherit inputs; };
+
+            modules = [
+                ./hosts/pc
+                home-manager.nixosModules.home-manager
+            ];
+        };
+
+        nixosConfigurations.server = nixpkgs.lib.nixosSystem {
+            system = "x86_64-linux";
+            specialArgs = { inherit inputs; };
+
+            modules = [
+                ./hosts/server
+                home-manager.nixosModules.home-manager
             ];
         };
     };
