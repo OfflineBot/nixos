@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=mellow
+Comment=Catppuccin GTK theme (maroon) recoloured to the Mellow palette
+
+[X-GNOME-Metatheme]
+GtkTheme=mellow
+MetacityTheme=mellow
+IconTheme=Adwaita
+CursorTheme=catppuccin-mocha-dark-cursors
+ButtonLayout=close,minimize,maximize:menu
