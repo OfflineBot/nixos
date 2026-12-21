@@ -28,5 +28,7 @@
         github-cli
         claude-code
         brightnessctl
+        mold
+        cargo
 	];
 }
