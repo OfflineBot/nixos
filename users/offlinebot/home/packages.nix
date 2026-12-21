@@ -27,5 +27,6 @@
         gcc gnumake nodejs
         github-cli
         claude-code
+        brightnessctl
 	];
 }
