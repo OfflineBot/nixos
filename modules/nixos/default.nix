@@ -1,7 +1,7 @@
 
 { ... }:
 {
-    modules = [
+    imports = [
         ./home-manager.nix
     ];
 }

@@ -1,7 +1,7 @@
 
 { ... }:
 {
-    modules = [
+    imports = [
         ./cachyos.nix
         ./steam.nix
     ];
