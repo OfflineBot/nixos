@@ -1,13 +1,14 @@
-{ ...}:
+{ pkgs, ... }:
 
 {
-    imports = [
-        ./home.nix
-        ./cursor.nix
-        ./system.nix
-        ./packages.nix
-        ./dotfiles.nix
-        ./fonts.nix
-        ./fish.nix
-    ];
+
+    users.users.offlinebot = {
+        isNormalUser = true;
+        description = "OfflineBot";
+        extraGroups = [ "networkmanager" "wheel" ];
+        shell = pkgs.fish;
+    };
+
+    home-manager.users.offlinebot = import ./home;
 }
+

@@ -2,32 +2,32 @@
 {
 
     xdg.configFile."fish" = {
-        source = ./dotfiles/fish;
+        source = ../dotfiles/fish;
         recursive = true;
     };
 
     xdg.configFile."hypr" = {
-        source = ./dotfiles/hypr;
+        source = ../dotfiles/hypr;
         recursive = true;
     };
 
     xdg.configFile."kitty" = {
-        source = ./dotfiles/kitty;
+        source = ../dotfiles/kitty;
         recursive = true;
     };
 
     xdg.configFile."nvim" = {
-        source = ./dotfiles/nvim;
+        source = ../dotfiles/nvim;
         recursive = true;
     };
 
     xdg.configFile."quickshell" = {
-        source = ./dotfiles/quickshell;
+        source = ../dotfiles/quickshell;
         recursive = true;
     };
 
     xdg.dataFile."mellow" = {
-        source = ./dotfiles/gtk;
+        source = ../dotfiles/gtk;
         recursive = true;
     };
     gtk = {
@@ -35,5 +35,5 @@
         theme.name = "mellow";
     };
 
-    home.file.".wallpapers".source = ./dotfiles/wallpapers;
+    home.file.".wallpapers".source = ../dotfiles/wallpapers;
 }
