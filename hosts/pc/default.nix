@@ -10,9 +10,11 @@
             ../default/default.nix
 
             # Extra Modules
-            ../../modules/nixos/fish.nix
-            ../../modules/nixos/hyprland.nix
-            ../../modules/nixos/gaming.nix
+            ../../modules/nixos/desktop
+            ../../modules/nixos/gaming
+
+            # User
+            ../../users/offlinebot
         ];
 }
 

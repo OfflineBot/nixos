@@ -10,7 +10,6 @@
             ../default/default.nix
 
             # Extra Modules
-            ../../modules/nixos/fish.nix
         ];
 }
 

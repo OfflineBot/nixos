@@ -2,6 +2,7 @@
 {
     home.packages = with pkgs; [
         kitty
+        fish
         git
         neovim vim tree-sitter
         zoxide
