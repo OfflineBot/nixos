@@ -1,7 +1,6 @@
 { pkgs, ... }:
 
 {
-
     users.users.offlinebot = {
         isNormalUser = true;
         description = "OfflineBot";

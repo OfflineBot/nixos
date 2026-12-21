@@ -13,6 +13,8 @@
             ../../modules/nixos/fish.nix
             ../../modules/nixos/hyprland.nix
             ../../modules/nixos/gaming.nix
+
+            ../../users/offlinebot
         ];
 }
 

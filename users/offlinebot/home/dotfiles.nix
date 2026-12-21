@@ -26,7 +26,7 @@
         recursive = true;
     };
 
-    xdg.dataFile."mellow" = {
+    xdg.dataFile."themes/mellow" = {
         source = ../dotfiles/gtk;
         recursive = true;
     };
