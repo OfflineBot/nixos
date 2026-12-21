@@ -14,6 +14,6 @@
     services.nginx.virtualHosts."offlinebot.app" = {
         forceSSL = true;
         enableACME = true;
-        locations."/".proxyPass = "https://localhost:3000";
+        locations."/".proxyPass = "http://localhost:3000";
     };
 }
