@@ -22,6 +22,11 @@
             modules = [
                 ./hosts/laptop
                 home-manager.nixosModules.home-manager
+                {
+                    nixpkgs.overlays = [
+                        inputs.nix-cachyos-kernel.overlays.pinned
+                    ];
+                }
             ];
         };
     };
