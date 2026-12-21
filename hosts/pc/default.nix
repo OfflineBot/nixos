@@ -10,8 +10,8 @@
             ../default/default.nix
 
             # Extra Modules
-            ../../modules/nixos/desktop
-            ../../modules/nixos/gaming
+            ../../modules/desktop
+            ../../modules/gaming
 
             # User
             ../../users/offlinebot
