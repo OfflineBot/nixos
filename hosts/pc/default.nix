@@ -13,9 +13,11 @@
             ../../modules/common
             ../../modules/desktop
             ../../modules/gaming
+            ../../modules/server
 
             # User
             ../../users/offlinebot
+            ../../users/git
         ];
 }
 

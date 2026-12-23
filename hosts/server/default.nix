@@ -30,13 +30,10 @@
             { from = "host"; host.port = 2222; guest.port = 22; }
         ];
 
-        services.nginx.virtualHosts."git.offlinebot.app" = {
-            enableACME = lib.mkForce false;
-            forceSSL = lib.mkForce false;
-        };
+        networking.firewall.allowedTCPPorts = [ 22 80 ];
 
-        networking.firewall.allowedTCPPorts = [ 22 ];
         services.tailscale.enable = lib.mkForce false;
+        services.cloudflared.enable = lib.mkForce false;
     };
 }
 

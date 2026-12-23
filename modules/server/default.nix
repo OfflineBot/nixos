@@ -1,7 +1,7 @@
 { ... }:
 {
     imports = [
-        ./firewall.nix
+        ./cloudflared.nix
         ./forgejo.nix
         ./nginx.nix
     ];

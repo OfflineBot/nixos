@@ -9,9 +9,5 @@
         recommendedOptimisation = true;
     };
 
-    security.acme = {
-        acceptTerms = true;
-        defaults.email = "flintstonelg@gmail.com";
-    };
 }
 
