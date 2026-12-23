@@ -17,4 +17,7 @@
         enableACME = true;
         locations."/".proxyPass = "http://localhost:3000";
     };
+
+    settings.server.HTTP_ADDR = "127.0.0.1";
+    settings.service.DISABLE_REGISTRATION = true;
 }
