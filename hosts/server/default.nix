@@ -11,7 +11,6 @@
             # Extra Modules
             ../../modules/common
             ../../modules/server
-            ../../modules/secrets
 
             # User
             ../../users/offlinebot
@@ -35,6 +34,9 @@
             enableACME = lib.mkForce false;
             forceSSL = lib.mkForce false;
         };
+
+        networking.firewall.allowedTCPPorts = [ 22 ];
+        services.tailscale.enable = lib.mkForce false;
     };
 }
 
