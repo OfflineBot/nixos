@@ -17,6 +17,11 @@
         nix-cachyos-kernel = {
             url = "github:xddxdd/nix-cachyos-kernel/release";
         };
+
+        sops-nix = {
+            url = "github:Mic92/sops-nix";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
     };
 
     outputs = { nixpkgs, home-manager, ... }@inputs: {
@@ -47,6 +52,7 @@
             modules = [
                 ./hosts/server
                 home-manager.nixosModules.home-manager
+                inputs.sops-nix.nixosModules.sops
             ];
         };
     };
