@@ -7,9 +7,9 @@
         [
             # Base
             # ./hardware-configuration.nix
-            ../default/default.nix
 
             # Extra Modules
+            ../../modules/common
             ../../modules/desktop
             ../../modules/gaming
 

@@ -5,13 +5,14 @@
         user = "git";
         group = "git";
         settings.server = {
-            DOMAIN = "offlinebot.app";
-            ROOT_URL = "https://offlinebot.app/";
+            DOMAIN = "git.offlinebot.app";
+            ROOT_URL = "https://git.offlinebot.app/";
             HTTP_PORT = 3000;
+            SSH_DOMAIN = "git.offlinebot.app";
         };
     };
 
-    services.nginx.virtualHosts."offlinebot.app" = {
+    services.nginx.virtualHosts."git.offlinebot.app" = {
         forceSSL = true;
         enableACME = true;
         locations."/".proxyPass = "http://localhost:3000";
