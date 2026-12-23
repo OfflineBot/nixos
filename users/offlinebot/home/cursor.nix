@@ -6,8 +6,8 @@
         gtk.enable = true;
         x11.enable = true;
 
-        package = pkgs.adwaita-icon-theme;
-        name = "Adwaita";
+        package = pkgs.catppuccin-cursors.mochaDark;
+        name = "catppuccin-mocha-dark-cursors";
         size = 24;
     };
 

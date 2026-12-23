@@ -33,6 +33,7 @@ hl.device({
 hl.config({
     cursor = {
         warp_on_change_workspace = 2,
+        no_hardware_cursors = true,
     },
 })
 

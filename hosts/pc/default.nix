@@ -7,6 +7,7 @@
         [
             # Base
             ./hardware-configuration.nix
+            ./storage.nix
 
             # Extra Modules
             ../../modules/common

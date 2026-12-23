@@ -22,7 +22,6 @@
         zip unzip
         openvpn
         pavucontrol
-        firefox
 
         gcc gnumake nodejs
         github-cli
