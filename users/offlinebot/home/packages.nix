@@ -29,5 +29,6 @@
         brightnessctl
         mold
         cargo
+        sops
 	];
 }
