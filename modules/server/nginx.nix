@@ -7,7 +7,11 @@
         recommendedTlsSettings = true;
         recommendedGzipSettings = true;
         recommendedOptimisation = true;
-    };
 
+        virtualHosts."_" = {
+            default = true;
+            locations."/".return = "404";
+        };
+    };
 }
 

@@ -7,5 +7,6 @@
         ./firefox.nix
         ./dotfiles.nix
         ./packages.nix
+        ./ssh.nix
     ];
 }

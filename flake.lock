@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "afro": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798069344,
+        "narHash": "sha256-bGI+lqFhA3NWiPvmxLMfxcBcz0Qs80VXincXg5LoXfI=",
+        "owner": "offlinebot",
+        "repo": "afro_site",
+        "rev": "82258b4c475e3a00c8cb4898edddc8b7094ffb10",
+        "type": "github"
+      },
+      "original": {
+        "owner": "offlinebot",
+        "repo": "afro_site",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -119,11 +135,29 @@
         "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst"
       }
     },
+    "noodle": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798067880,
+        "narHash": "sha256-Im/AfqaqvrED5I/Incu3WrIoRH/oVpJ1MJxtaMZ0Eck=",
+        "owner": "offlinebot",
+        "repo": "noodle",
+        "rev": "05cdc98547f2d6ddbb2b24c8cc8053cf0a08ff1e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "offlinebot",
+        "repo": "noodle",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
+        "afro": "afro",
         "home-manager": "home-manager",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nixpkgs": "nixpkgs_2",
+        "noodle": "noodle",
         "sops-nix": "sops-nix"
       }
     },

@@ -22,6 +22,9 @@
             url = "github:Mic92/sops-nix";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+
+        noodle = { url = "github:offlinebot/noodle"; flake = false; };
+        afro = { url = "github:offlinebot/afro_site"; flake = false; };
     };
 
     outputs = { nixpkgs, home-manager, ... }@inputs: {
