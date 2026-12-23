@@ -13,6 +13,7 @@
             ../../modules/common
             ../../modules/desktop
             ../../modules/gaming
+            ../../modules/secrets
 
             # User
             ../../users/offlinebot

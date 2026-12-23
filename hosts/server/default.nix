@@ -11,6 +11,7 @@
             # Extra Modules
             ../../modules/common
             ../../modules/server
+            ../../modules/secrets
 
             # User
             ../../users/offlinebot
@@ -18,6 +19,13 @@
         ];
 
     virtualisation.vmVariant = {
+        users.users.offlinebot = {
+            hashedPasswordFile = lib.mkForce null;
+            initialPassword = "test";
+        };
+
+        environment.systemPackages = [ pkgs.age ];
+
         virtualisation.forwardPorts = [
             { from = "host"; host.port = 8080; guest.port = 80; }
             { from = "host"; host.port = 2222; guest.port = 22; }
@@ -27,8 +35,6 @@
             enableACME = lib.mkForce false;
             forceSSL = lib.mkForce false;
         };
-
-        users.users.offlinebot.initialPassword = "test";
     };
 }
 
