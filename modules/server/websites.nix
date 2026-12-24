@@ -4,6 +4,9 @@
     systemd.tmpfiles.rules = [
         "d /var/lib/noodle 0750 10001 10001 -"
         "d /var/lib/afro 0750 root root -"
+        "d /var/lib/home-v4 0750 root root -"
+        "d /var/lib/home-v4/storage 0750 root root -"
+        "d /var/lib/home-v4/git 0750 root root -"
     ];
 
     homelab.sites.noodle = {
@@ -21,5 +24,13 @@
         port = 8764;
         composeFile = "compose.server.yml";
         domain = "afro.offlinebot.app";
+    };
+
+    sops.secrets.home-v4-env = { };
+    homelab.sites.home = {
+        src = inputs.home-v4;
+        port = 19180;
+        composeFile = "compose.server.yml";
+        domain = "home.offlinebot.app";
     };
 }

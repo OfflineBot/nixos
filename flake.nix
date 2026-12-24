@@ -25,6 +25,7 @@
 
         noodle = { url = "github:offlinebot/noodle"; flake = false; };
         afro = { url = "github:offlinebot/afro_site"; flake = false; };
+        home-v4 = { url = "github:offlinebot/home-v4"; flake = false; };
     };
 
     outputs = { nixpkgs, home-manager, ... }@inputs: {

@@ -70,6 +70,22 @@
         "type": "github"
       }
     },
+    "home-v4": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798109835,
+        "narHash": "sha256-W7smjt8dmN1SY2LPm/Hg6TJxzF244FDqk281QHSjons=",
+        "owner": "offlinebot",
+        "repo": "home-v4",
+        "rev": "5f8aa218471628a64bb382e914abd6c8fb6ced7f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "offlinebot",
+        "repo": "home-v4",
+        "type": "github"
+      }
+    },
     "nix-cachyos-kernel": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -155,6 +171,7 @@
       "inputs": {
         "afro": "afro",
         "home-manager": "home-manager",
+        "home-v4": "home-v4",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nixpkgs": "nixpkgs_2",
         "noodle": "noodle",
