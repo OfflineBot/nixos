@@ -1,6 +1,6 @@
 { ... }:
 {
-    networking.interfaces.enp3s0.wakeOnLan = {
+    networking.interfaces.eno1.wakeOnLan = {
         enable = true;
         policy = [ "magic" ];
     };
