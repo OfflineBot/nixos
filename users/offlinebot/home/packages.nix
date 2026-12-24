@@ -30,5 +30,6 @@
         mold
         cargo
         sops
+        ethtool
 	];
 }
