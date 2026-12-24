@@ -14,6 +14,7 @@
             ../../modules/desktop
             ../../modules/gaming
             ../../modules/server
+            ../../modules/afro_bench
 
             # User
             ../../users/offlinebot
