@@ -18,7 +18,6 @@
 
 
     sops.secrets.afro-env = { };
-
     homelab.sites.afro = {
         src = inputs.afro;
         port = 8764;
@@ -31,7 +30,7 @@
         src = inputs.home-v4;
         port = 19180;
         composeFile = "compose.server.yml";
-        domain = "home.offlinebot.app";
+        domain = "offlinebot.app";
     };
 
     sops.secrets.piano-env = { };
@@ -39,7 +38,7 @@
         src = inputs.piano;
         port = 19280;
         composeFile = "compose.server.yml";
-        domain = "piano.offlinebot.xyz";
+        domain = "piano.offlinebot.app";
     };
 
     homelab.sites.wled = {
