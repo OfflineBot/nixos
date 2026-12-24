@@ -2,7 +2,6 @@
 {
     imports = [
         ./acme.nix
-        ./radicale.nix
         ./cloudflared.nix
         ./forgejo.nix
         ./docker.nix
