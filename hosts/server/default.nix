@@ -6,7 +6,7 @@
     imports =
         [
             # Base
-            # ./hardware-configuration.nix
+            ./hardware-configuration.nix
 
             # Extra Modules
             ../../modules/common

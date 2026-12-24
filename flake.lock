@@ -167,6 +167,22 @@
         "type": "github"
       }
     },
+    "piano": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798129835,
+        "narHash": "sha256-Qr3ex6u1UaM9/4eKy+j6hIC2sIT37sg0OiGtb8OoN4U=",
+        "owner": "offlinebot",
+        "repo": "piano",
+        "rev": "23333f996d192f01e6e897139d3f9452414ac35d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "offlinebot",
+        "repo": "piano",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "afro": "afro",
@@ -175,7 +191,9 @@
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nixpkgs": "nixpkgs_2",
         "noodle": "noodle",
-        "sops-nix": "sops-nix"
+        "piano": "piano",
+        "sops-nix": "sops-nix",
+        "wled": "wled"
       }
     },
     "sops-nix": {
@@ -195,6 +213,22 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
+        "type": "github"
+      }
+    },
+    "wled": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798129885,
+        "narHash": "sha256-wkJi+mZDelDWnXMxtoHThTYz9GJWUIST+BNqwPwK7l8=",
+        "owner": "offlinebot",
+        "repo": "wled_home_server",
+        "rev": "2132f840702f59490e3a7b8ff14169ba18c87f01",
+        "type": "github"
+      },
+      "original": {
+        "owner": "offlinebot",
+        "repo": "wled_home_server",
         "type": "github"
       }
     }
