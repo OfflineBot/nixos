@@ -1,0 +1,46 @@
+{ pkgs, ... }:
+let
+    webApps = pkgs.linkFarm "opencloud-web-apps" [
+        {
+            name = "excalidraw";
+            path = pkgs.fetchzip {
+                url = "https://github.com/opencloud-eu/web-extensions/releases/download/excalidraw-v1.3.0/excalidraw-1.3.0.zip";
+                hash = "sha256-YBE7avVBmicaaY7CdH7NVjbWcR+ap6cBsej63Pt2GL8=";
+            };
+        }
+    ];
+in
+{
+    security.acme.certs."cloud.offlinebot.app" = { };
+
+    services.opencloud = {
+        enable = true;
+        package = pkgs.opencloud-production;
+        url = "https://cloud.offlinebot.app";
+        address = "127.0.0.1";
+        port = 9200;
+        environment = {
+            OC_INSECURE = "true";
+            PROXY_TLS = "false";
+            WEB_ASSET_APPS_PATH = "${webApps}";
+        };
+    };
+
+    services.nginx.virtualHosts."cloud.offlinebot.app" = {
+        onlySSL = true;
+        useACMEHost = "cloud.offlinebot.app";
+        extraConfig = ''
+            allow 100.64.0.0/10;
+            deny all;
+        '';
+        locations."/" = {
+            proxyPass = "http://127.0.0.1:9200";
+            proxyWebsockets = true;
+            extraConfig = ''
+                client_max_body_size 0;
+                proxy_buffering off;
+                proxy_request_buffering off;
+            '';
+        };
+    };
+}

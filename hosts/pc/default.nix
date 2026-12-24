@@ -8,6 +8,7 @@
             # Base
             ./hardware-configuration.nix
             ./storage.nix
+            ./wol.nix
 
             # Extra Modules
             ../../modules/common
