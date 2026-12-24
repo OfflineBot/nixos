@@ -33,4 +33,18 @@
         composeFile = "compose.server.yml";
         domain = "home.offlinebot.app";
     };
+
+    sops.secrets.piano-env = { };
+    homelab.sites.piano = {
+        src = inputs.piano;
+        port = 19280;
+        composeFile = "compose.server.yml";
+        domain = "piano.offlinebot.xyz";
+    };
+
+    homelab.sites.wled = {
+        src = inputs.wled;
+        port = 3333;
+        composeFile = "compose.server.yml";
+    };
 }
