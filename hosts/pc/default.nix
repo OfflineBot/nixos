@@ -14,7 +14,7 @@
             ../../modules/common
             ../../modules/desktop
             ../../modules/gaming
-            ../../modules/server
+            #../../modules/server
             ../../modules/afro_bench
 
             # User
