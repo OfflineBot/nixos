@@ -39,6 +39,18 @@ in
         address = "127.0.0.1";
         port = 9200;
         environment = {
+
+            OC_OIDC_ISSUER = "https://auth.offlinebot.app";
+            OC_EXCLUDE_RUN_SERVICES = "idp";
+            PROXY_OIDC_REWRITE_WELLKNOWN = "true";
+            PROXY_USER_OIDC_CLAIM = "preferred_username";
+            PROXY_USER_CS3_CLAIM = "username";
+            PROXY_AUTOPROVISION_ACCOUNTS = "true";
+            PROXY_ROLE_ASSIGNMENT_DRIVER = "oidc";
+            PROXY_ROLE_ASSIGNMENT_OIDC_CLAIM = "groups";
+            WEB_OIDC_CLIENT_ID = "web";
+            WEB_OIDC_SCOPE = "openid profile email groups";
+
             OC_INSECURE = "true";
             PROXY_TLS = "false";
             WEB_ASSET_APPS_PATH = "${webApps}";
