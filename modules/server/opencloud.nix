@@ -62,7 +62,7 @@ in
         locations."= /" = publicProxy;
         locations."~ ^/(js|css|fonts|icons|img|assets|themes)/" = publicProxy;
         locations."~ ^/(config\\.json|manifest\\.json|index\\.html|oidc-[a-z-]+\\.html)$" = publicProxy;
-        locations."= /.well-known/openid-configuration" = publicProxy;
+        locations."~ ^/\\.well-known/(openid-configuration|webfinger)$" = publicProxy;
         locations."~ ^/(s/|dav/public-files/|remote\\.php/dav/public-files/|ocs/v[12]\\.php/cloud/capabilities|app/|data|archiver|thumbnails)" = publicProxy;
     };
 }
