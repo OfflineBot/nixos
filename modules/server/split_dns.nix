@@ -12,6 +12,7 @@ in
             interface = "tailscale0";
             bind-dynamic = true;
             no-resolv = true;
+            filter-rr = "HTTPS";
             server = [ "1.1.1.1" "1.0.0.1" ];
             address = builtins.concatMap (h: [
                 "/${h}.offlinebot.app/${v4}"
