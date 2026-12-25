@@ -38,6 +38,7 @@ in
             locations."/" = {
                 proxyPass = "http://127.0.0.1:${toString site.port}";
                 proxyWebsockets = true;
+                extraConfig = "client_max_body_size 4g;";
             };
         }) config.homelab.sites;
     };
