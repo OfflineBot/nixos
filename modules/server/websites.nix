@@ -16,7 +16,6 @@
         domain = "noodle2.offlinebot.app";
     };
 
-
     sops.secrets.afro-env = { };
     homelab.sites.afro = {
         src = inputs.afro;
