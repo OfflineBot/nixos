@@ -4,6 +4,7 @@
     systemd.tmpfiles.rules = [
         "d /var/lib/noodle 0750 10001 10001 -"
         "d /var/lib/afro 0750 root root -"
+        "d /var/lib/afro/data 0750 65532 65532 -"
         "d /var/lib/home-v4 0750 root root -"
         "d /var/lib/home-v4/storage 0750 root root -"
         "d /var/lib/home-v4/git 0750 root root -"
