@@ -1,5 +1,5 @@
 { ... }:
-let host = "photos.offlinebot.app"; in
+let host = "immich.offlinebot.app"; in
 {
     services.immich = {
         enable = true;
