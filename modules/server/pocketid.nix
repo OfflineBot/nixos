@@ -17,6 +17,8 @@ let host = "auth.offlinebot.app"; in
 
     networking.hosts."100.121.49.124" = [ host ];
 
+    networking.firewall.interfaces."br-+".allowedTCPPorts = [ 443 ];
+
     security.acme.certs.${host} = { };
 
     services.nginx.virtualHosts.${host} = {
@@ -25,6 +27,7 @@ let host = "auth.offlinebot.app"; in
         extraConfig = ''
             allow 100.64.0.0/10;
             allow fd7a:115c:a1e0::/48;
+            allow 172.16.0.0/12;
             deny all;
         '';
         locations."/" = {
