@@ -12,6 +12,7 @@
         ./opencloud.nix
         ./onlyoffice.nix
         ./sites.nix
+        ./vaulwarden.nix
         ./websites.nix
     ];
 }
