@@ -9,6 +9,15 @@ let
             };
         }
     ];
+    proxy = {
+        proxyPass = "http://127.0.0.1:9200";
+        proxyWebsockets = true;
+        extraConfig = ''
+            client_max_body_size 0;
+            proxy_buffering off;
+            proxy_request_buffering off;
+        '';
+    };
 in
 {
     security.acme.certs."cloud.offlinebot.app" = { };
@@ -33,14 +42,16 @@ in
             allow 100.64.0.0/10;
             deny all;
         '';
-        locations."/" = {
-            proxyPass = "http://127.0.0.1:9200";
-            proxyWebsockets = true;
-            extraConfig = ''
-                client_max_body_size 0;
-                proxy_buffering off;
-                proxy_request_buffering off;
-            '';
-        };
+        locations."/" = proxy;
+    };
+
+    services.nginx.virtualHosts."cloud-public" = {
+        serverName = "cloud.offlinebot.app";
+        locations."/".return = "404";
+        locations."= /" = proxy;
+        locations."~ ^/(js|css|fonts|icons|img|assets|themes)/" = proxy;
+        locations."~ ^/(config\\.json|manifest\\.json|index\\.html|oidc-[a-z-]+\\.html)$" = proxy;
+        locations."= /.well-known/openid-configuration" = proxy;
+        locations."~ ^/(s/|dav/public-files/|remote\\.php/dav/public-files/|ocs/v[12]\\.php/cloud/capabilities|app/|data|archiver|thumbnails)" = proxy;
     };
 }

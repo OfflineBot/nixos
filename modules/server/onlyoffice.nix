@@ -39,9 +39,8 @@ in
     };
 
     services.nginx.virtualHosts.${office} = {
-        onlySSL = true;
+        addSSL = true;
         useACMEHost = office;
-        extraConfig = tailnetOnly;
     };
 
     services.nginx.virtualHosts.${wopi} = {

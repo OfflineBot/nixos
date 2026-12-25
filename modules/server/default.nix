@@ -4,6 +4,7 @@
         ./acme.nix
         ./cloudflared.nix
         ./forgejo.nix
+        ./split_dns.nix
         ./docker.nix
         ./nginx.nix
         ./opencloud.nix
