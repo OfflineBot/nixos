@@ -7,6 +7,7 @@
         ./forgejo.nix
         ./split_dns.nix
         ./docker.nix
+        ./pocketid.nix
         ./nginx.nix
         ./opencloud.nix
         ./onlyoffice.nix
