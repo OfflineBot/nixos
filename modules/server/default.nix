@@ -3,6 +3,7 @@
     imports = [
         ./acme.nix
         ./cloudflared.nix
+        ./immich.nix
         ./forgejo.nix
         ./split_dns.nix
         ./docker.nix
