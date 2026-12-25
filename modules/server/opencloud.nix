@@ -18,6 +18,16 @@ let
             proxy_request_buffering off;
         '';
     };
+    publicProxy = proxy // {
+        recommendedProxySettings = false;
+        extraConfig = proxy.extraConfig + ''
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto https;
+            proxy_set_header X-Forwarded-Host $host;
+        '';
+    };
 in
 {
     security.acme.certs."cloud.offlinebot.app" = { };
@@ -49,10 +59,10 @@ in
     services.nginx.virtualHosts."cloud-public" = {
         serverName = "cloud.offlinebot.app";
         locations."/".return = "404";
-        locations."= /" = proxy;
-        locations."~ ^/(js|css|fonts|icons|img|assets|themes)/" = proxy;
-        locations."~ ^/(config\\.json|manifest\\.json|index\\.html|oidc-[a-z-]+\\.html)$" = proxy;
-        locations."= /.well-known/openid-configuration" = proxy;
-        locations."~ ^/(s/|dav/public-files/|remote\\.php/dav/public-files/|ocs/v[12]\\.php/cloud/capabilities|app/|data|archiver|thumbnails)" = proxy;
+        locations."= /" = publicProxy;
+        locations."~ ^/(js|css|fonts|icons|img|assets|themes)/" = publicProxy;
+        locations."~ ^/(config\\.json|manifest\\.json|index\\.html|oidc-[a-z-]+\\.html)$" = publicProxy;
+        locations."= /.well-known/openid-configuration" = publicProxy;
+        locations."~ ^/(s/|dav/public-files/|remote\\.php/dav/public-files/|ocs/v[12]\\.php/cloud/capabilities|app/|data|archiver|thumbnails)" = publicProxy;
     };
 }
