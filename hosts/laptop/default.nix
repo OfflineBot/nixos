@@ -7,7 +7,7 @@
         [
             # Base
             ./hardware-configuration.nix
-            #../default/default.nix
+            #./powersave.nix
 
             # Extra Modules
             ../../modules/common
