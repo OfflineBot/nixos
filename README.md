@@ -25,3 +25,9 @@ sops updatekeys secrets/secrets.yaml
 
 then push and pull on the new machine and rebuild
 
+## Special Setup
+
+### Phone
+
+Set `Private DNS` to `off` for opencloud working correctly with tailscale
+
