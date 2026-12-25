@@ -2,7 +2,7 @@
 let
     v4 = "100.121.49.124";
     v6 = "fd7a:115c:a1e0::7234:317d";
-    hosts = [ "cloud" "office" "wopi" ];
+    hosts = [ "cloud" "office" "wopi" "immich" ];
 in
 {
     services.dnsmasq = {
