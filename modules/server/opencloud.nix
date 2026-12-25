@@ -46,8 +46,6 @@ in
             PROXY_USER_OIDC_CLAIM = "preferred_username";
             PROXY_USER_CS3_CLAIM = "username";
             PROXY_AUTOPROVISION_ACCOUNTS = "true";
-            PROXY_ROLE_ASSIGNMENT_DRIVER = "oidc";
-            PROXY_ROLE_ASSIGNMENT_OIDC_CLAIM = "groups";
             WEB_OIDC_CLIENT_ID = "web";
             WEB_OIDC_SCOPE = "openid profile email groups";
 
