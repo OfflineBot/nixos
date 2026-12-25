@@ -3,11 +3,11 @@
     "afro": {
       "flake": false,
       "locked": {
-        "lastModified": 1798235378,
-        "narHash": "sha256-twSQfSCMHxaSR23Thx16MVygfMg4YKwsws7f5yGIu5Q=",
+        "lastModified": 1798235546,
+        "narHash": "sha256-J3zNp+4DPRzYxpix0m88s+mcD9nGPcxKbwJcQKssEj0=",
         "owner": "offlinebot",
         "repo": "afro_site",
-        "rev": "fc74fa37080982545a8bfc4b72036d3536151593",
+        "rev": "57e6bc4786ff3303cc59ed4ceb2ba5287382c965",
         "type": "github"
       },
       "original": {
