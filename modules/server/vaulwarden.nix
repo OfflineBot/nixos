@@ -6,7 +6,7 @@ let host = "vault.offlinebot.app"; in
         backupDir = "/var/backup/vaultwarden";
         config = {
             DOMAIN = "https://${host}";
-            SIGNUPS_ALLOWED = true;
+            SIGNUPS_ALLOWED = false;
             ROCKET_ADDRESS = "127.0.0.1";
             ROCKET_PORT = 8222;
         };
