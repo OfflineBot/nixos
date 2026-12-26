@@ -31,5 +31,6 @@
         cargo
         sops
         ethtool
+        tmux
 	];
 }
