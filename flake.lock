@@ -73,11 +73,11 @@
     "home-v4": {
       "flake": false,
       "locked": {
-        "lastModified": 1798233614,
-        "narHash": "sha256-+VcSDkurykq7mPViGfi8BQX/ECSMPghqYEmkPeDO58g=",
+        "lastModified": 1798302729,
+        "narHash": "sha256-/HEWB3BNA10wqYdl0mzbzrsCmEVyp1ocpmKkksl4wcE=",
         "owner": "offlinebot",
         "repo": "home-v4",
-        "rev": "fc5a9d44aa62e70d25dcb84c89f3dac490c23227",
+        "rev": "5e29e85e87848b94a6ba68f29edf03b8f02c3231",
         "type": "github"
       },
       "original": {
