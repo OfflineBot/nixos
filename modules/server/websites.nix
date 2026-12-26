@@ -14,7 +14,6 @@
         src = inputs.noodle;
         port = 19080;
         composeFile = "compose.server.yml";
-        domain = "noodle2.offlinebot.app";
     };
 
     sops.secrets.afro-env = { };
