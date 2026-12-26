@@ -33,7 +33,7 @@ fi
 # wallpaper: awww-daemon restores the last image. if that one is gone (moved
 # by a pull) or belongs to the other scheme, show one from the active set
 command -v awww >/dev/null || exit 0
-dir=$(realpath -q ~/Pictures/wallpapers/theme) || exit 0
+dir=$(realpath -q ~/.wallpapers/theme) || exit 0
 cache=$(ls -d ~/.cache/awww/*/ 2>/dev/null | sort -V | tail -1)
 ok=0
 for f in "${cache:-/nonexistent/}"*; do

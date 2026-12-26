@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 
 # one folder per colour scheme; "theme" is a symlink to the active one
-# (cat_mocha, mellow). switch: ln -sfn cat_mocha ~/Pictures/wallpapers/theme
+# (cat_mocha, mellow). switch: ln -sfn cat_mocha ~/.wallpapers/theme
 # awww reports the resolved path, so resolve the "theme" symlink here as well,
 # otherwise the image on screen is never found in the list and every call
 # restarts at the first one
-WALL_DIR=$(realpath -q "$HOME/Pictures/wallpapers/theme" || echo "$HOME/Pictures/wallpapers/theme")
+WALL_DIR=$(realpath -q "$HOME/.wallpapers/theme" || echo "$HOME/.wallpapers/theme")
 TRANSITION=(--transition-type grow --transition-pos center --transition-fps 60 --transition-duration 1)
 
 mapfile -t IMAGES < <(find -L "$WALL_DIR" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.gif' -o -iname '*.webp' \) | sort)

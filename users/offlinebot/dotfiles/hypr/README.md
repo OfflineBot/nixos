@@ -216,7 +216,7 @@ clipboard history (cliphist) — both are fzf pickers in a floating kitty
 (`scripts/vpn-menu`, `scripts/clipboard-menu`, window rule `menu-float` in
 `config/rules.lua`).
 `Mod+X` / `Mod+Shift+X` step the focused monitor forwards / backwards through
-`~/Pictures/wallpapers/theme`, in filename order (`scripts/wallpapers`,
+`~/.wallpapers/theme`, in filename order (`scripts/wallpapers`,
 symlinked as `~/.local/bin/wallpapers`). Without a monitor argument the script
 steps every monitor, which is how `theme-init` and `switch-theme.sh` call it.
 
