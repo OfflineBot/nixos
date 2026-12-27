@@ -34,5 +34,7 @@
         tmux
         jq
         marksman
+        obsidian
+        opencloud-desktop
     ];
 }
