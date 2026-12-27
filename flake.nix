@@ -9,14 +9,19 @@
     inputs = {
         nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
 
+        flake-parts = {
+            url = "github:hercules-ci/flake-parts";
+            inputs.nixpkgs-lib.follows = "nixpkgs";
+        };
+
+        import-tree.url = "github:vic/import-tree";
+
         home-manager = {
             url = "github:nix-community/home-manager";
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
-        nix-cachyos-kernel = {
-            url = "github:xddxdd/nix-cachyos-kernel/release";
-        };
+        nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
         sops-nix = {
             url = "github:Mic92/sops-nix";
@@ -30,35 +35,5 @@
         wled = { url = "github:offlinebot/wled_home_server"; flake = false; };
     };
 
-    outputs = { nixpkgs, home-manager, ... }@inputs: {
-        nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
-            system = "x86_64-linux";
-            specialArgs = { inherit inputs; };
-
-            modules = [
-                ./hosts/laptop
-                home-manager.nixosModules.home-manager
-            ];
-        };
-
-        nixosConfigurations.pc = nixpkgs.lib.nixosSystem {
-            system = "x86_64-linux";
-            specialArgs = { inherit inputs; };
-
-            modules = [
-                ./hosts/pc
-                home-manager.nixosModules.home-manager
-            ];
-        };
-
-        nixosConfigurations.server = nixpkgs.lib.nixosSystem {
-            system = "x86_64-linux";
-            specialArgs = { inherit inputs; };
-
-            modules = [
-                ./hosts/server
-                home-manager.nixosModules.home-manager
-            ];
-        };
-    };
+    outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }
