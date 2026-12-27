@@ -74,5 +74,8 @@ in
         locations."~ ^/(config\\.json|manifest\\.json|index\\.html|oidc-[a-z-]+\\.html)$" = publicProxy;
         locations."~ ^/\\.well-known/(openid-configuration|webfinger)$" = publicProxy;
         locations."~ ^/(s/|dav/public-files/|remote\\.php/dav/public-files/|ocs/v[12]\\.php/(cloud/capabilities|cloud/user/signing-key|apps/files_sharing/api/v1/tokeninfo/)|app/|data|archiver|thumbnails)" = publicProxy;
+        locations."~ ^/(files|preview|pdf-viewer|text-editor|epub-reader|external(-[a-z-]+)?)/".extraConfig = ''
+            rewrite ^ /index.html last;
+        '';
     };
 }
