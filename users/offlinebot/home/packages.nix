@@ -33,5 +33,6 @@
         ethtool
         tmux
         jq
+        marksman
     ];
 }

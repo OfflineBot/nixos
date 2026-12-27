@@ -8,7 +8,8 @@ Lua config for Hyprland 0.56, ported from `~/.config/niri/config.kdl`.
 hyprland.lua            entry point, loads modules and sets package.path
 config/
   programs.lua          programs, paths and commands
-  monitors.lua          DP-1 / DP-2 / DP-3 + direction helpers
+  hosts.lua             monitor profile per machine (by hostname)
+  monitors.lua          applies the profile + direction helpers
   workspaces.lua        per-monitor workspace blocks + workspace rules
   env.lua               cursor theme, desktop identity
   input.lua             keyboard, mouse, touchpad, tablet
@@ -75,11 +76,13 @@ niri gives every output its own workspace stack; Hyprland has one global
 numbered set. `config/workspaces.lua` splits it into blocks of ten, pinned
 with `workspace_rule`:
 
-| Monitor | internal ids | keys |
-|---|---|---|
-| DP-2 (main) | 1 – 10 | Mod+1 … Mod+0 |
-| DP-1 | 11 – 20 | Mod+1 … Mod+0 |
-| DP-3 | 21 – 30 | Mod+1 … Mod+0 |
+| Host | Monitor | internal ids | keys |
+|---|---|---|---|
+| pc | DP-2 (main) | 1 – 10 | Mod+1 … Mod+0 |
+| pc | DP-1 | 11 – 20 | Mod+1 … Mod+0 |
+| pc | DP-3 | 21 – 30 | Mod+1 … Mod+0 |
+| laptop | eDP-1 | 1 – 10 | Mod+1 … Mod+0 |
+| laptop | HDMI-A-1 | 11 – 20 | Mod+1 … Mod+0 |
 
 The binds are Lua **functions**, not fixed dispatchers: which block applies is
 only known at keypress time (`ws.id_for(n)` looks up the focused monitor).
@@ -87,7 +90,9 @@ only known at keypress time (`ws.id_for(n)` looks up the focused monitor).
 Everything user-facing shows 1-10. `Ws.qml` in quickshell folds the real ids
 back with `((id - 1) % 10) + 1`; its `perMonitor` must match `M.per_monitor`.
 
-Adding a monitor: put its name in `M.monitors` — the order decides the block.
+Adding a monitor: add it to this machine's profile in `config/hosts.lua` —
+the order there decides the block and the `Alt+1/2/3` key. `M.monitors` is
+taken from that profile.
 Unknown monitors get a block behind the configured ones. Set
 `M.persistent = true` to always show all ten tiles instead of only the used
 ones.

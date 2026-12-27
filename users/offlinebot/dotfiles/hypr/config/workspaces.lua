@@ -2,7 +2,7 @@ local M = {}
 
 M.per_monitor = 10
 
-M.monitors = { "DP-2", "DP-1", "DP-3" }
+M.monitors = require("config.monitors").order
 
 M.persistent = false
 

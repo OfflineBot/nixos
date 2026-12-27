@@ -1,15 +1,18 @@
-hl.monitor({ output = "DP-1", mode = "2560x1440@180.002", position = "1920x0",   scale = 1, transform = 0 })
-hl.monitor({ output = "DP-2", mode = "1920x1080@144.001", position = "0x180",    scale = 1, transform = 0 })
-hl.monitor({ output = "DP-3", mode = "1280x1024@75.025",  position = "4480x300", scale = 1, transform = 0 })
+-- this machine's monitors (config/hosts.lua, picked by hostname)
+local profile = require("config.hosts")
 
-hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1 })
-hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto", scale = 1 })
+for _, m in ipairs(profile) do
+    hl.monitor({ output = m.output, mode = m.mode, position = m.position,
+                 scale = m.scale or 1, transform = m.transform or 0 })
+end
 
+-- anything else (projector, someone else's monitor)
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
 local M = {}
 
-M.order = { "DP-2", "DP-1", "DP-3" }
+M.order = {}
+for i, m in ipairs(profile) do M.order[i] = m.output end
 
 ---- neighbouring monitor ------------------------------------------------
 
