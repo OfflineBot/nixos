@@ -14,6 +14,5 @@
         ./sites.nix
         ./vaulwarden.nix
         ./websites.nix
-        ./silverbullet.nix
     ];
 }
