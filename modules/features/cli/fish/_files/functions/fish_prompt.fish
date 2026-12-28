@@ -21,7 +21,7 @@ function fish_prompt
     end
 
     if set -q IN_NIX_SHELL
-        echo -n -s (set_color --bold a6e3a1) '(env) ' (set_color normal)
+        echo -n -s (set_color 8fae94) '(env)' (set_color normal)
     end
 
     echo -n -s (set_color cba6f7) ' ' \
