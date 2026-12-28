@@ -18,15 +18,7 @@
             '';
         };
 
-        programs.starship = {
-            enable = true;
-            settings = {
-                format = "$nix_shell$all";
-                nix_shell = {
-                    format = "[(env) ]($style)";
-                };
-            };
-        };
+        programs.starship.enable = true;
         programs.zoxide.enable = true;
         programs.fzf.enable = true;
         programs.direnv = {

@@ -20,6 +20,10 @@ function fish_prompt
         set parent ''
     end
 
+    if set -q IN_NIX_SHELL
+        echo -n -s (set_color --bold a6e3a1) '(env) ' (set_color normal)
+    end
+
     echo -n -s (set_color cba6f7) ' ' \
         (set_color 9399b2) $parent (set_color --bold cba6f7) $leaf (set_color normal)
 

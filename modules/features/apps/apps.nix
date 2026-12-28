@@ -7,5 +7,7 @@
             pavucontrol
             openvpn
         ];
+
+        services.easyeffects.enable = true;
     };
 }
