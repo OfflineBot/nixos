@@ -17,12 +17,6 @@
                     IdentityFile = "~/.ssh/id_ed25519_dgx-spark";
                     IdentitiesOnly = "yes";
                 };
-
-                "server" = {
-                    HostName = "server";
-                    IdentityFile = [ "~/.ssh/id_forgejo" "~/.ssh/id_ed25519" ];
-                    IdentitiesOnly = "yes";
-                };
             };
         };
     };
