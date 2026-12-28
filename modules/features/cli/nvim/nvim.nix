@@ -4,7 +4,7 @@
     };
 
     flake.modules.homeManager.nvim = { pkgs, ... }: {
-        home.packages = with pkgs; [ neovim vim tree-sitter ];
+        home.packages = with pkgs; [ neovim vim tree-sitter fd ripgrep ];
 
         xdg.configFile."nvim" = {
             source = ./_files;
