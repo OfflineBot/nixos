@@ -6,7 +6,7 @@
             tmux
             tree
             eza
-            btop
+            btop-cuda
             killall
             fastfetch
             jq
