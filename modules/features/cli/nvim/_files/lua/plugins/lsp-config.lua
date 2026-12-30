@@ -13,7 +13,7 @@ return {
         opts = {
             -- installed on first start of a new machine. rust-analyzer is
             -- not here: it comes from pacman (rust_analyzer below)
-            ensure_installed = { "basedpyright", "ruff", "gopls", "dockerls", "marksman" },
+            ensure_installed = { "basedpyright", "ruff", "gopls", "dockerls" },
         },
     },
     {
@@ -105,6 +105,7 @@ return {
                         return
                     end
                     vim.api.nvim_create_autocmd("BufWritePre", {
+                        group = vim.api.nvim_create_augroup("LspFormat" .. args.buf, { clear = true }),
                         buffer = args.buf,
                         callback = function()
                             vim.lsp.buf.format({ bufnr = args.buf, async = false })
