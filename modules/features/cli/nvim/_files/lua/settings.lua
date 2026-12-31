@@ -60,6 +60,24 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 
+---- spell ----------------------------------------------------------
+
+vim.opt.spelllang = { "en", "de" }
+vim.opt.spellfile = vim.fn.stdpath("data") .. "/site/spell/custom.utf-8.add"
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "markdown", "rust" },
+  callback = function()
+    vim.opt_local.spell = true
+  end,
+})
+
+vim.keymap.set('n', '<leader>s', function()
+  vim.opt_local.spell = not vim.opt_local.spell:get()
+  print("spell " .. (vim.opt_local.spell:get() and "on" or "off"))
+end)
+
+
 ---- keystrokes -----------------------------------------------------
 
 

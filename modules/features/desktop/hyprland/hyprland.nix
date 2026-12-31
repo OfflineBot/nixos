@@ -17,6 +17,9 @@
             awww
             wl-clipboard
             brightnessctl
+            grim
+            slurp
+            libnotify
         ];
 
         xdg.configFile."hypr" = {
