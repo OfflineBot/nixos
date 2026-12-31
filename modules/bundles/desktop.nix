@@ -21,6 +21,7 @@ in
             quickshell
             kitty
             gtk
+            qt
             wallpapers
             fonts
             firefox
