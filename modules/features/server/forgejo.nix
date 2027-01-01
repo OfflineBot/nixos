@@ -27,6 +27,12 @@
                     SSH_DOMAIN = config.networking.hostName;
                 };
                 settings.service.DISABLE_REGISTRATION = true;
+                settings.session = {
+                    PROVIDER = "db";                # Sessions in der DB -> überleben Neustarts
+                    SESSION_LIFE_TIME = 2592000;    # 30 Tage in Sekunden
+                    COOKIE_SECURE = true;           # Cookie nur über HTTPS
+                };
+                settings.security.LOGIN_REMEMBER_DAYS = 30;
             };
 
             systemd.services.forgejo.preStart = lib.mkAfter ''
